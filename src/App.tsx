@@ -84,7 +84,7 @@ function App() {
       <header className="w-full bg-emerald-950 shadow-lg border-b-4 border-amber-500 mb-10">
         <div className="max-w-5xl mx-auto py-8 text-center px-4">
           <h1 className="text-4xl font-extrabold text-white tracking-wide uppercase">Generador de Documentos UABC</h1>
-          <p className="text-amber-400 mt-2 text-lg font-medium tracking-widest">Examen Parcial - Frameworks Modernos</p>
+          <p className="text-amber-400 mt-2 text-lg font-medium tracking-widest">Examen 2</p>
         </div>
       </header>
 
