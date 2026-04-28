@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
+import { useUserStore } from './store/useUserStore';
 import { UserForm } from './components/UserForm';
 import { Curriculum, Gafete } from './components/Documents';
 import { Award, FileText, Smartphone } from 'lucide-react';
@@ -8,6 +9,14 @@ import { Award, FileText, Smartphone } from 'lucide-react';
 function App() {
   const cvRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
+  const { userData } = useUserStore();
+  const isFormComplete = [
+    userData.fullName,
+    userData.career,
+    userData.email,
+    userData.phone,
+    userData.bio,
+  ].every((value) => value.trim() !== '');
 
   const renderElementToCanvas = async (element: HTMLDivElement) => {
     const width = element.offsetWidth;
@@ -116,13 +125,26 @@ function App() {
 
         <div className="w-full lg:w-1/2 flex flex-col items-center gap-8">
           <div className="flex flex-wrap justify-center gap-4 w-full">
-            <button onClick={downloadCV} className="flex items-center justify-center gap-2 bg-emerald-700 text-white px-6 py-3 rounded-xl hover:bg-emerald-800 transition shadow-md font-bold w-48">
+            <button
+              onClick={downloadCV}
+              disabled={!isFormComplete}
+              className={`flex items-center justify-center gap-2 px-6 py-3 rounded-xl transition shadow-md font-bold w-48 ${isFormComplete ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}
+            >
               <FileText size={20} /> Imprimir CV
             </button>
-            <button onClick={downloadBadge} className="flex items-center justify-center gap-2 bg-amber-500 text-emerald-950 px-6 py-3 rounded-xl hover:bg-amber-600 transition shadow-md font-bold w-48">
+            <button
+              onClick={downloadBadge}
+              disabled={!isFormComplete}
+              className={`flex items-center justify-center gap-2 px-6 py-3 rounded-xl transition shadow-md font-bold w-48 ${isFormComplete ? 'bg-amber-500 text-emerald-950 hover:bg-amber-600' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}
+            >
               <Smartphone size={20} /> Imprimir Gafete
             </button>
           </div>
+          {!isFormComplete && (
+            <p className="text-sm text-amber-700 mt-3 text-center">
+              Debes completar todos los campos antes de imprimir el CV o el gafete.
+            </p>
+          )}
 
           <div className="flex flex-col items-center bg-white p-8 rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
             <h3 className="text-lg font-bold text-slate-400 mb-4 uppercase tracking-widest">Vista Previa</h3>
